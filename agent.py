@@ -1,8 +1,8 @@
 from strands import Agent
-from strands_tools import shell, retrieve
+from strands_tools import shell, retrieve, use_agent
 from strands_research_agent.tools import store_in_kb
 
-agent = Agent(tools=[shell, retrieve, store_in_kb])
+agent = Agent(tools=[shell, retrieve, store_in_kb, use_agent])
 
 while True:
     user_input = input("\n~ ")
