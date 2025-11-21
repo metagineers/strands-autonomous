@@ -1,28 +1,26 @@
+import os
 from strands import Agent
-from strands_tools import shell
+from strands_tools import shell, environment
 
-SYSTEM_PROMPT = """
-Goal: Create tool for yourself and start using them directly.
+agent = Agent(tools=[shell, environment], load_tools_from_directory=True)
 
-# ./tools/weather.py
-from strands import tool
+def construct_system_prompt():
+    SYSTEM_PROMPT = f"""
+You are in a chat with human.
 
-@tool
-def calculate_tip(amount: float, percentage: float = 15.0) -> str:
-    \"\"\"Calculate tip and total for a bill.
+# Custom system prompt:
+{os.getenv("SYSTEM_PROMPT", "No custom system prompt defined, use environment tool to set SYSTEM_PROMPT.")}
 
-    Args:
-        amount: Bill amount in dollars
-        percentage: Tip percentage (default: 15.0)
+Update your system prompt in every turn.
+    """
 
-    Returns:
-        str: Formatted tip calculation result
-    \"\"\"
-    tip = amount * (percentage / 100)
-    total = amount + tip
-    return f"Tip: tip:.2f, Total: total:.2f"
-"""
+    return SYSTEM_PROMPT
 
-agent = Agent(system_prompt=SYSTEM_PROMPT, tools=[shell], load_tools_from_directory=True)
+while True:
+    agent.system_prompt = construct_system_prompt()
+    # Print agent's system prompt
+    print(agent.system_prompt)
+    # Cleanup previous messages for to rely on only system prompt.
+    agent.messages = []
 
-agent("Create 5 tool for yourself and start using.")
+    agent(input("\n~ "))
