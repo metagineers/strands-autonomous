@@ -1,10 +1,5 @@
 """
-re:invent AIM426 Using Strands Agents to Build Autonomous, Self-Improving AI Agents
-December 1-5, Las Vegas
-
-Presenters:
-- Arron Bailiss - Principal Engineer - AWS Agentic AI
-- Cagatay Cali - Research Engineer - AWS Agentic AI
+Using Strands Agents to Build Autonomous, Self-Improving AI Agents
 
 ---
 
